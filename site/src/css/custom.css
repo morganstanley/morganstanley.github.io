@@ -156,7 +156,25 @@ table tbody td:nth-child(1) { font-weight: bold; }
   text-decoration: none;
 }
 .navbar__item.navbar__link:last-of-type { margin-right: 0; }
-.navbar__search { margin-left: 1rem; margin-bottom: 12px; }
+/* Search sits above the nav links at the top right, so the row beside the
+   logo is left to the menu. */
+.navbar__inner { position: relative; }
+/* The search plugin wraps its box in a container: take that out of the row. */
+.navbar__items--right > :has(> .navbar__search) {
+  position: absolute;
+  top: calc(8px - 37px); /* 8px from the top of the header */
+  right: 0;
+  margin: 0;
+  padding: 0;
+}
+.navbar__search .navbar__search-input { width: 14rem; }
+/* If the links ever outgrow the row, overflow to the right rather than
+   sliding under the logo. */
+.navbar__items--right { justify-content: safe flex-end; min-width: 0; }
+/* Mobile: line the menu button up with the logo. */
+@media (max-width: 996px) {
+  .navbar__toggle { align-self: flex-start; margin-top: 7px; }
+}
 
 /* Content width, as in the Gatsby site: a 1025px content box (90% of the
    window when narrower), with no extra padding inside it. */
@@ -171,6 +189,9 @@ html.mdx-page main.container--fluid {
 }
 .navbar__brand { flex-shrink: 0; margin-right: 2rem; }
 main.ms-page { padding-top: 0; padding-bottom: 3rem; }
+/* MDX pages: no gap between the header and the page, as in Gatsby
+   (Infima's spacing utilities use !important). */
+html.mdx-page main.container--fluid.margin-vert--lg { margin-top: 0 !important; }
 @media (max-width: 767px) {
   .navbar__inner,
   main.ms-page,

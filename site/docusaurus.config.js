@@ -63,6 +63,7 @@ const config = {
         docsRouteBasePath: ['contribute'],
         docsDir: 'content/contribute',
         highlightSearchTermsOnTargetPage: true,
+        searchBarShortcutHint: false,
       },
     ],
   ],
