@@ -1,36 +1,17 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
+import clsx from 'clsx';
 
-export default function Card({
-  category,
-  title,
-  image,
-  color,
-  children,
-  link,
-  type = 'card-base',
-}) {
-  const cardClassNames = `card ${type}`;
-  const eyebrowClassNames = `eyebrow ${color ? color : ''}`;
+export default function Card({ category, title, image, color, children, link, type = 'card-base' }) {
+  const img = image ? <img src={image} alt={title} /> : null;
   return (
-    <section className={cardClassNames}>
+    <section className={clsx('ms-card', type)}>
       <div className="card-inner-wrapper">
-        {image ? (
-          <div className="card-image">
-            {link ? (
-              <a href={link}>
-                <img src={image} alt={title} />
-              </a>
-            ) : (
-              <img src={image} alt={title} />
-            )}
-          </div>
-        ) : (
-          ''
-        )}
+        {img ? <div className="card-image">{link ? <Link to={link}>{img}</Link> : img}</div> : null}
         <div className="eyebrow-wrapper">
-          <div className={eyebrowClassNames}>{category}</div>
+          <div className={clsx('eyebrow', color)}>{category}</div>
         </div>
-        <h3>{link ? <a href={link}>{title}</a> : title}</h3>
+        <h3>{link ? <Link to={link}>{title}</Link> : title}</h3>
         {children}
       </div>
     </section>

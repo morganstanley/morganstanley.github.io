@@ -1,11 +1,17 @@
 import React from 'react';
+import Link from '@docusaurus/Link';
+import clsx from 'clsx';
 
 export default function ButtonLink({ href, text, align, variant = '' }) {
-  let classnames = align === 'right' ? `button align-right` : `button`;
-  classnames = variant === 'outlined' ? `${classnames} outlined` : classnames;
   return (
-    <a className={classnames} href={href}>
+    <Link
+      className={clsx('ms-button', {
+        'align-right': align === 'right',
+        outlined: variant === 'outlined',
+      })}
+      to={href}
+    >
       {text}
-    </a>
+    </Link>
   );
 }

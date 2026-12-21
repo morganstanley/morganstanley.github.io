@@ -1,40 +1,21 @@
 import React from 'react';
-import { graphql } from 'gatsby';
+import Layout from '@theme/Layout';
+import MDXContent from '@theme/MDXContent';
+import HeroContent from '@site/content/hero.mdx';
+import FeaturedProjects from '@site/content/featured-projects.mdx';
+import Partnerships from '@site/content/partnerships.mdx';
 
-import FeaturedProjects from '../../content/featured-projects.mdx';
-import HeroContent from '../../content/hero.mdx';
-import Partnerships from '../../content/partnerships.mdx';
-
-import Layout from '../components/layout';
-import PageHead from '../components/page-head';
-
-const SiteIndex = ({ data, location }) => {
+// The homepage is assembled from MDX blocks in content/, as in the Gatsby site.
+export default function Home() {
   return (
-    <Layout data={data} location={location}>
-      <div className="main home-main">
-        <HeroContent />
-        <section className="content">
+    <Layout title="Home" description="Morgan Stanley Open Source Software">
+      <main className="container ms-page home-main">
+        <MDXContent>
+          <HeroContent />
           <FeaturedProjects />
           <Partnerships />
-        </section>
-      </div>
+        </MDXContent>
+      </main>
     </Layout>
   );
-};
-
-export default SiteIndex;
-
-export const Head = ({ data }) => (
-  <PageHead title={data.site.siteMetadata.title} />
-);
-
-export const pageQuery = graphql`
-  query {
-    site {
-      siteMetadata {
-        title
-        contributeUrl
-      }
-    }
-  }
-`;
+}

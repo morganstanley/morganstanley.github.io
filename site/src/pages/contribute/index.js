@@ -1,76 +1,36 @@
 import React from 'react';
-import { Link, graphql } from 'gatsby';
+import Link from '@docusaurus/Link';
+import Layout from '@theme/Layout';
+import MDXContent from '@theme/MDXContent';
+import { usePluginData } from '@docusaurus/useGlobalData';
+import ContributeHero from '@site/content/contribute-hero.mdx';
 
-import Layout from '../../components/layout';
-import PageHead from '../../components/page-head';
-
-import ContributeHero from '../../../content/contribute-hero';
-
-const ContributeIndex = ({ data, location }) => {
-  const docs = data.allMdx.nodes;
-
+// Lists every Contribute page with links to its sections.
+export default function ContributeIndex() {
+  const [version] = usePluginData('docs-index').default;
   return (
-    <Layout data={data} location={location}>
-      <div className="main docs-main">
-        <ContributeHero />
-        {docs.map((node, index) => {
-          const title = node.frontmatter.title;
-          const toc = node.tableOfContents.items;
-          return (
-            <article className="content" key={`${node.fields.slug}-${index}`}>
-              <h3>
-                <Link to={node.fields.slug}>{title}</Link>
-              </h3>
+    <Layout title="Contribute" description="How to contribute to Morgan Stanley open source projects">
+      <main className="container ms-page docs-main">
+        <MDXContent>
+          <ContributeHero />
+        </MDXContent>
+        {version.docs.map((doc) => (
+          <article className="toc-entry" key={doc.permalink}>
+            <h3>
+              <Link to={doc.permalink}>{doc.title}</Link>
+            </h3>
+            {doc.headings.length > 0 && (
               <ul>
-                {toc &&
-                  toc.map((item, i) => (
-                    <li key={i}>
-                      <Link to={`${node.fields.slug}${item.url}`}>
-                        {item.title}
-                      </Link>
-                    </li>
-                  ))}
+                {doc.headings.map((h) => (
+                  <li key={h.id}>
+                    <Link to={`${doc.permalink}#${h.id}`}>{h.text}</Link>
+                  </li>
+                ))}
               </ul>
-            </article>
-          );
-        })}
-      </div>
+            )}
+          </article>
+        ))}
+      </main>
     </Layout>
   );
-};
-
-export default ContributeIndex;
-
-export const Head = ({ data }) => {
-  const title = `Contribute | ${data.site.siteMetadata.title}`;
-  return <PageHead title={title} />;
-};
-
-export const pageQuery = graphql`
-  query {
-    site {
-      siteMetadata {
-        title
-        contributeUrl
-      }
-    }
-    allMdx(
-      filter: { internal: { contentFilePath: { regex: "//contribute//" } } }
-      sort: [{ frontmatter: { order: ASC } }]
-    ) {
-      nodes {
-        id
-        tableOfContents
-        frontmatter {
-          title
-        }
-        internal {
-          contentFilePath
-        }
-        fields {
-          slug
-        }
-      }
-    }
-  }
-`;
+}

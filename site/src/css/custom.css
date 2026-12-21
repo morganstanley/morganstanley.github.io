@@ -1,0 +1,422 @@
+/*
+ * Morgan Stanley branding for Docusaurus (spike).
+ * Fonts: Gloriola is licensed to Morgan Stanley and served from
+ * morganstanley.com, as in the Gatsby theme. Karla is self-hosted from
+ * @fontsource/karla (a Google Fonts @import here blocks rendering).
+ */
+@import '@fontsource/karla/300.css';
+@import '@fontsource/karla/400.css';
+@import '@fontsource/karla/500.css';
+@import '@fontsource/karla/700.css';
+
+@font-face {
+  font-family: 'ms_gloriola_ii_std_reg';
+  src: url('https://www.morganstanley.com/etc.clientlibs/msdotcomr4/clientlibs/clientlib-site/webfonts/resources/ms_gloriola_ii_std_reg-webfont.woff');
+  font-style: normal;
+  font-weight: normal;
+}
+
+@font-face {
+  font-family: 'ms_gloriola_ii_std_light';
+  src: url('https://www.morganstanley.com/etc.clientlibs/msdotcomr4/clientlibs/clientlib-site/webfonts/resources/ms_gloriola_ii_std_light-webfont.woff');
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: 'ms_gloriola_ii_std_semibold';
+  src: url('https://www.morganstanley.com/etc.clientlibs/msdotcomr4/clientlibs/clientlib-site/webfonts/resources/ms_gloriola_ii_std_semibold.ttf');
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ---------- Brand tokens (from the Gatsby theme's global.css) ---------- */
+:root {
+  --white-foundational-color: #fff;
+  --black-foundational-color: #000;
+  --primary-foundational-color: #187aba;
+  --secondary-foundational-color: #002b51;
+
+  --primary-accent-color: #0a6f7a;
+  --secondary-accent-color: #6633cc;
+  --tertiary-accent-color: #3cb661;
+
+  --error-extended-accent-color: #d7222d;
+  --berry-extended-accent-color: #d3086f;
+  --peach-extended-accent-color: #ff7e81;
+  --tangerine-extended-accent-color: #fa823c;
+  --aqua-extended-accent-color: #4ccacd;
+  --purple-extended-accent-color: #e0d6f5;
+
+  --main-text-color: #4c4c4c;
+  --heading-text-color: #333;
+  --secondary-bg-color: #f2f2f2;
+  --border-color: #ddd;
+
+  --heading-font: 'ms_gloriola_ii_std_semibold', sans-serif;
+  --light-font: 'ms_gloriola_ii_std_light', sans-serif;
+  --regular-font: 'ms_gloriola_ii_std_reg', sans-serif;
+  --alternate-font: Karla, Arial, sans-serif;
+  --code-font: 'Courier New', Courier, monospace;
+
+  --spacing-section: 5rem;
+}
+
+/* ---------- Map brand tokens onto Infima ---------- */
+:root {
+  --ifm-color-primary: #187aba;
+  --ifm-color-primary-dark: #166ea7;
+  --ifm-color-primary-darker: #14689e;
+  --ifm-color-primary-darkest: #115582;
+  --ifm-color-primary-light: #1a86cd;
+  --ifm-color-primary-lighter: #1b8cd6;
+  --ifm-color-primary-lightest: #2d9ee8;
+  --ifm-color-secondary: var(--secondary-foundational-color);
+  --ifm-font-color-base: var(--main-text-color);
+  --ifm-heading-color: var(--heading-text-color);
+  --ifm-font-family-base: var(--alternate-font);
+  --ifm-heading-font-family: var(--heading-font);
+  --ifm-font-family-monospace: var(--code-font);
+  --ifm-heading-font-weight: bold;
+  --ifm-link-color: var(--primary-foundational-color);
+  --ifm-navbar-height: 5.5rem;
+  --ifm-navbar-shadow: none;
+  --ifm-code-font-size: 90%;
+  --ifm-container-width-xl: 1025px;
+  --ifm-table-stripe-background: transparent;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+}
+
+::selection {
+  background-color: var(--aqua-extended-accent-color);
+}
+
+h1 { font-size: 54px; }
+h2 { font-size: 40px; }
+h3 { font-size: 30px; letter-spacing: -1.0875px; }
+h4 { font-size: 20px; }
+h5 { font-size: 16px; }
+h1, h2, h3, h4, h5 { line-height: 1.1em; }
+
+blockquote {
+  font-family: var(--light-font);
+  font-size: 30px;
+  line-height: 1.3em;
+  padding: 3rem;
+  border: solid 1px var(--secondary-accent-color);
+  border-left: 10px solid var(--secondary-accent-color);
+  color: inherit;
+}
+
+/* ---------- Tables (Gatsby theme style: row rules, no grid) ---------- */
+table {
+  display: table;
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2rem 0;
+}
+table thead { background-color: var(--secondary-bg-color); border-bottom: 1px solid var(--border-color); }
+table thead th { text-align: left; }
+table tr { border: none; border-bottom: 1px solid var(--border-color); background: none; }
+table th, table td { border: none; padding: 1rem; }
+table tbody td:nth-child(1) { font-weight: bold; }
+
+/* ---------- Header (navbar) ---------- */
+.navbar {
+  border-bottom: solid 1px var(--border-color);
+  padding-top: 1.5rem;
+}
+.navbar__logo { height: auto; }
+.navbar__logo img { width: 267px; height: auto; }
+.navbar__item.navbar__link {
+  font-family: var(--alternate-font);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--black-foundational-color);
+  border-bottom: 5px solid transparent;
+  padding-bottom: 10px;
+  margin: 0 0.5rem;
+}
+.navbar__item.navbar__link:hover,
+.navbar__item.navbar__link--active {
+  color: var(--black-foundational-color);
+  border-bottom-color: var(--primary-foundational-color);
+  text-decoration: none;
+}
+
+/* Line the header up with the page content, as in the Gatsby site. */
+.navbar__inner { max-width: calc(1025px - 2 * var(--ifm-spacing-horizontal)); margin: 0 auto; }
+.navbar__brand { flex-shrink: 0; margin-right: 2rem; }
+
+/* Plain pages (home, contribute) use the Gatsby theme's 1025px content width. */
+html.mdx-page main.container--fluid { max-width: 1025px; }
+/* JS pages (homepage, contribute index) use the same content width. */
+main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
+
+/* Inline code, from the Gatsby theme's Prism styles. */
+:not(pre) > code {
+  background: var(--secondary-foundational-color);
+  color: var(--white-foundational-color);
+  border: none;
+  padding: 0.1em 0.4em;
+}
+
+/* ---------- Footer ---------- */
+.footer-main {
+  padding: 2rem 0;
+  background: var(--secondary-bg-color);
+  text-align: center;
+  min-height: 15rem;
+}
+.footer-main ul { margin: 0; padding: 0; }
+.footer-main li { display: inline-block; margin: 1rem; list-style: none; }
+.footer-main hr { width: 80%; margin: auto; border: 0.5px solid var(--border-color); }
+.footer-main p { margin-top: 1rem; }
+
+/* ---------- Buttons (.button is Infima's; ours is .ms-button) ---------- */
+.ms-button,
+.ms-button.outlined:hover {
+  display: inline-block;
+  font-family: var(--alternate-font);
+  font-size: 0.85em;
+  font-weight: bold;
+  text-transform: uppercase;
+  background-color: var(--primary-foundational-color);
+  border: solid 1px var(--primary-foundational-color);
+  padding: 0.75em 1em;
+  color: var(--white-foundational-color);
+  text-decoration: none;
+}
+.ms-button:hover,
+.ms-button.outlined {
+  background-color: var(--white-foundational-color);
+  color: var(--primary-foundational-color);
+  text-decoration: none;
+}
+/* align="right" had no visible effect in the Gatsby site, so it has none here. */
+
+/* ---------- Hero (.hero is Infima's; ours is .ms-hero) ---------- */
+.hero-wrapper {
+  border-left: 10px solid var(--primary-foundational-color);
+  margin-bottom: var(--spacing-section);
+}
+.hero-wrapper h2 { padding: 1.5rem 1rem 0 1rem; }
+.ms-hero {
+  height: 300px;
+  background-image: url('/images/02455_2022Q4ArtRev_GettyImages-1329571403_2285px.jpg');
+  background-position: 0% 75%;
+}
+.docs-main .ms-hero {
+  background-image: url('/images/02354_2022Q2ArtRev_GettyImages-1266548614_2285px.jpg');
+  background-position: initial;
+}
+.ms-hero article {
+  width: 66%;
+  padding: 0 1rem 1rem 1rem;
+  background-color: var(--white-foundational-color);
+}
+
+/* ---------- Article, Section, Example ---------- */
+.article-wrapper { margin: 0 0 3rem 0; }
+.article-wrapper h3 {
+  border-left: 10px solid var(--primary-foundational-color);
+  margin-left: -5px;
+  padding-left: 20px;
+}
+.section { margin-top: 1rem; margin-bottom: var(--spacing-section); }
+.section > h3 { margin: 0; }
+.example-box {
+  margin: 1rem 0;
+  padding: 3rem;
+  border: var(--border-color) solid 2px;
+}
+
+/* ---------- Toc / DocToc ---------- */
+.doc-toc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.doc-toc-header h2 { margin: 0; }
+.doc-toc-header select { font: inherit; padding: 0.25rem 0.5rem; }
+.toc-entry { margin-bottom: 1.5rem; }
+.toc-entry h3 { margin-bottom: 0.25rem; }
+
+/* ---------- ADR metadata ---------- */
+.adr-metadata dt,
+.adr-metadata dd { display: inline-block; width: 50%; margin: 0; }
+.adr-metadata dt { font-weight: bold; width: 200px; }
+.adr-metadata dt::after { content: ':'; }
+
+@media (max-width: 767px) {
+  .ms-hero { height: 400px; background-position: 30% 75%; }
+  .ms-hero article { width: auto; }
+}
+
+/* ---------- Cards (.ms-card is Infima's; ours is .ms-card) ---------- */
+.card-collection {
+  display: flex;
+  align-items: stretch;
+  align-content: stretch;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-section);
+}
+
+.card-collection-container {
+  border-left: 10px solid var(--primary-foundational-color);
+  padding-left: 1.25rem;
+}
+.card-collection-container.primary {
+  border-color: var(--primary-accent-color);
+}
+.card-collection-container.secondary {
+  border-color: var(--secondary-accent-color);
+}
+.card-collection-container.tertiary {
+  border-color: var(--tertiary-accent-color);
+}
+.card-collection-container.error {
+  border-color: var(--error-extended-accent-color);
+}
+.card-collection-container.berry {
+  border-color: var(--berry-extended-accent-color);
+}
+.card-collection-container.peach {
+  border-color: var(--peach-extended-accent-color);
+}
+.card-collection-container.tangerine {
+  border-color: var(--tangerine-extended-accent-color);
+}
+.card-collection-container.aqua {
+  border-color: var(--aqua-extended-accent-color);
+}
+.card-collection-container.none {
+  border: none;
+  padding-left: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-family: var(--alternate-font);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--black-foundational-color);
+}
+.eyebrow.primary {
+  color: var(--primary-foundational-color);
+}
+.eyebrow.secondary {
+  color: var(--secondary-foundational-color);
+}
+.eyebrow.error {
+  color: var(--error-extended-accent-color);
+}
+.eyebrow.berry {
+  color: var(--berry-extended-accent-color);
+}
+.eyebrow.peach {
+  color: var(--peach-extended-accent-color);
+}
+.eyebrow.tangerine {
+  color: var(--tangerine-extended-accent-color);
+}
+.eyebrow.aqua {
+  color: var(--aqua-extended-accent-color);
+}
+
+.card-collection .ms-card {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.card-collection.card-collection-cols-2 .ms-card {
+  flex-basis: 45%;
+}
+
+.card-collection.card-collection-cols-3 .ms-card {
+  flex-basis: 30%;
+}
+
+.ms-card .card-inner-wrapper > h3 {
+  font-size: 1.25rem;
+}
+
+.ms-card {
+  line-height: 1.5rem;
+}
+
+.ms-card p {
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.ms-card h3 {
+  margin: auto;
+}
+
+.ms-card .card-image {
+  display: flex;
+  justify-content: center;
+  min-height: 125px;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.ms-card.card-business-details .card-inner-wrapper > .card-image,
+.ms-card.card-theme .card-inner-wrapper > .card-image {
+  display: block;
+}
+
+.ms-card img {
+  max-width: 100%;
+}
+
+.ms-card.card-business-details .card-inner-wrapper > .eyebrow-wrapper,
+.ms-card.card-theme .card-inner-wrapper > .eyebrow-wrapper {
+  margin: -2.6rem 0 0.8rem 0;
+}
+
+.ms-card.card-business-details .card-inner-wrapper > .eyebrow-wrapper .eyebrow,
+.ms-card.card-theme .card-inner-wrapper > .eyebrow-wrapper .eyebrow {
+  display: inline-block;
+  background: var(--black-foundational-color);
+  color: var(--white-foundational-color);
+  padding: 0.08rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: normal;
+}
+
+.ms-card.card-person .card-person-title {
+  font-weight: bold;
+}
+
+.ms-card.card-program .card-inner-wrapper {
+  border: solid 2rem var(--purple-extended-accent-color);
+  border-bottom: none;
+  margin: 0;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.ms-card.card-program .card-inner-wrapper .card-program-child::before {
+  display: block;
+  content: '';
+  width: 30px;
+  height: 0px;
+  border: solid 1px var(--secondary-accent-color);
+  margin: 1rem 0;
+}
+
+.ms-card.card-program .card-inner-wrapper .card-program-child {
+  font-weight: bold;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .card-collection .ms-card {
+    flex-basis: 45%;
+  }
+}
+
+@media (max-width: 767px) {
+  .card-collection {
+    display: block;
+  }
+}
