@@ -1,13 +1,14 @@
 /*
- * Morgan Stanley branding for Docusaurus (spike).
+ * Morgan Stanley branding for Docusaurus.
  * Fonts: Gloriola is licensed to Morgan Stanley and served from
  * morganstanley.com, as in the Gatsby theme. Karla is self-hosted from
  * @fontsource/karla (a Google Fonts @import here blocks rendering).
+ * Only the weights the Gatsby site loaded (300-500), so bold text renders the
+ * same way.
  */
 @import '@fontsource/karla/300.css';
 @import '@fontsource/karla/400.css';
 @import '@fontsource/karla/500.css';
-@import '@fontsource/karla/700.css';
 
 @font-face {
   font-family: 'ms_gloriola_ii_std_reg';
@@ -79,7 +80,9 @@
   --ifm-font-family-monospace: var(--code-font);
   --ifm-heading-font-weight: bold;
   --ifm-link-color: var(--primary-foundational-color);
-  --ifm-navbar-height: 5.5rem;
+  --ifm-navbar-height: 110px;
+  /* Gatsby set a 32px line height on all body text. */
+  --ifm-line-height-base: 2;
   --ifm-navbar-shadow: none;
   --ifm-code-font-size: 90%;
   --ifm-container-width-xl: 1025px;
@@ -122,21 +125,29 @@ table tr { border: none; border-bottom: 1px solid var(--border-color); backgroun
 table th, table td { border: none; padding: 1rem; }
 table tbody td:nth-child(1) { font-weight: bold; }
 
-/* ---------- Header (navbar) ---------- */
+/* ---------- Header (navbar) ----------
+   Matches the Gatsby header: 110px tall, the logo 37px from the top, and the
+   nav underlines sitting on the bottom border. */
 .navbar {
+  height: var(--ifm-navbar-height);
   border-bottom: solid 1px var(--border-color);
-  padding-top: 1.5rem;
+  padding-top: 37px;
+  padding-bottom: 0;
 }
+.navbar__inner { align-items: stretch; }
+.navbar__brand { align-self: flex-start; height: auto; }
+.navbar__items { align-items: flex-end; }
 .navbar__logo { height: auto; }
-.navbar__logo img { width: 267px; height: auto; }
+.navbar__logo img { width: 267px; height: auto; display: block; }
 .navbar__item.navbar__link {
   font-family: var(--alternate-font);
   font-weight: 600;
   font-size: 20px;
+  line-height: 2em;
   color: var(--black-foundational-color);
   border-bottom: 5px solid transparent;
-  padding-bottom: 10px;
-  margin: 0 0.5rem;
+  padding: 0 0 5px 0;
+  margin: 0 1rem;
 }
 .navbar__item.navbar__link:hover,
 .navbar__item.navbar__link--active {
@@ -144,15 +155,27 @@ table tbody td:nth-child(1) { font-weight: bold; }
   border-bottom-color: var(--primary-foundational-color);
   text-decoration: none;
 }
+.navbar__item.navbar__link:last-of-type { margin-right: 0; }
+.navbar__search { margin-left: 1rem; margin-bottom: 12px; }
 
-/* Line the header up with the page content, as in the Gatsby site. */
-.navbar__inner { max-width: calc(1025px - 2 * var(--ifm-spacing-horizontal)); margin: 0 auto; }
+/* Content width, as in the Gatsby site: a 1025px content box (90% of the
+   window when narrower), with no extra padding inside it. */
+.navbar__inner,
+main.ms-page,
+html.mdx-page main.container--fluid {
+  width: 90%;
+  max-width: 1025px;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
 .navbar__brand { flex-shrink: 0; margin-right: 2rem; }
-
-/* Plain pages (home, contribute) use the Gatsby theme's 1025px content width. */
-html.mdx-page main.container--fluid { max-width: 1025px; }
-/* JS pages (homepage, contribute index) use the same content width. */
-main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
+main.ms-page { padding-top: 0; padding-bottom: 3rem; }
+@media (max-width: 767px) {
+  .navbar__inner,
+  main.ms-page,
+  html.mdx-page main.container--fluid { width: 95%; }
+}
 
 /* Inline code, from the Gatsby theme's Prism styles. */
 :not(pre) > code {
@@ -178,6 +201,7 @@ main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
 .ms-button,
 .ms-button.outlined:hover {
   display: inline-block;
+  line-height: normal; /* Gatsby's inline link ignored the 32px body line height */
   font-family: var(--alternate-font);
   font-size: 0.85em;
   font-weight: bold;
@@ -199,6 +223,8 @@ main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
 /* ---------- Hero (.hero is Infima's; ours is .ms-hero) ---------- */
 .hero-wrapper {
   border-left: 10px solid var(--primary-foundational-color);
+  margin-left: -5px;
+  margin-right: -5px;
   margin-bottom: var(--spacing-section);
 }
 .hero-wrapper h2 { padding: 1.5rem 1rem 0 1rem; }
@@ -213,6 +239,7 @@ main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
 }
 .ms-hero article {
   width: 66%;
+  box-sizing: content-box; /* as in Gatsby: padding is added to the 66% */
   padding: 0 1rem 1rem 1rem;
   background-color: var(--white-foundational-color);
 }
@@ -419,4 +446,12 @@ main.ms-page { max-width: 1025px; padding-top: 1rem; padding-bottom: 2rem; }
   .card-collection {
     display: block;
   }
+}
+
+/* Infima turns on antialiased font smoothing, which draws text noticeably
+   thinner on macOS than the browser default the Gatsby site used. */
+html,
+body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
