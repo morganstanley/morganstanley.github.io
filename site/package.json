@@ -1,60 +1,35 @@
 {
-  "name": "@morgan-stanley/morganstanley.github.io",
-  "version": "1.0.0",
+  "name": "morganstanley-github-io",
+  "version": "0.0.0",
   "private": true,
-  "description": "external opensource marketing website morganstanley.github.io",
-  "author": "Morgan Stanley",
-  "keywords": [
-    "gatsby"
-  ],
+  "description": "Morgan Stanley Open Source Software site",
+  "scripts": {
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear"
+  },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mdx-js/react": "^2.3.0",
-    "@mui/material": "^9.6.0",
-    "gatsby": "^5.16.1",
-    "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-manifest": "^5.16.0",
-    "gatsby-plugin-mdx": "^5.16.0",
-    "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-plugin-sitemap": "^6.16.0",
-    "gatsby-plugin-webfonts": "^2.3.2",
-    "gatsby-remark-autolink-headers": "^6.16.0",
-    "gatsby-remark-copy-linked-files": "^6.16.0",
-    "gatsby-remark-images": "^7.16.0",
-    "gatsby-remark-prismjs": "^7.16.0",
-    "gatsby-remark-responsive-iframe": "^6.16.0",
-    "gatsby-remark-smartypants": "^6.16.0",
-    "gatsby-source-filesystem": "^5.16.0",
-    "gatsby-transformer-sharp": "^5.16.0",
-    "prismjs": "^1.30.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "style-to-object": "^2.0.2"
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "^0.55.3",
+    "@fontsource/karla": "^5.3.1",
+    "@mdx-js/react": "^3.1.1",
+    "clsx": "^2.1.1",
+    "github-slugger": "^2.0.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "overrides": {
-    "axios": "^1.12.2",
-    "cookie": "^1.0.2",
-    "tmp": "^0.2.7",
-    "webpack-dev-middleware": "^5.3.4"
+    "tinypool": "^2.2.0",
+    "websocket-driver": "^0.8.3",
+    "serialize-javascript": "^7.1.5",
+    "css-what": "^8.1.0",
+    "uuid": "^11.1.1"
   },
-  "scripts": {
-    "develop": "gatsby develop -H 0.0.0.0",
-    "start": "gatsby develop -H 0.0.0.0",
-    "build": "gatsby clean && gatsby build --prefix-paths && npm run pub",
-    "serve": "gatsby serve",
-    "pub": "rm -rf ../docs && mv public ../docs",
-    "clean": "gatsby clean",
-    "test": "jest"
-  },
-  "devDependencies": {
-    "@testing-library/jest-dom": "^7.0.1",
-    "@testing-library/react": "^16.3.3",
-    "babel-jest": "^30.5.2",
-    "babel-preset-gatsby": "^3.13.2",
-    "identity-obj-proxy": "^3.0.0",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.5.2",
-    "prettier": "^3.9.6"
+  "engines": {
+    "node": "^26.15.1",
+    "npm": "^12.2.3"
   }
 }

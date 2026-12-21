@@ -1,15 +1,13 @@
 import React from 'react';
+import clsx from 'clsx';
 
-function Section({ category, title, image, color = '', children }) {
-  const eyebrowClassNames = `eyebrow ${color}`;
+export default function Section({ category, title, image, color = '', children }) {
   return (
     <section className="section">
-      {image ? <img src={image} alt={title} /> : ''}
-      <div className={eyebrowClassNames}>{category}</div>
+      {image ? <img src={image} alt={title} /> : null}
+      <div className={clsx('eyebrow', color)}>{category}</div>
       <h3>{title}</h3>
       {children}
     </section>
   );
 }
-
-export default Section;
