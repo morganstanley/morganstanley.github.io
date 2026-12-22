@@ -29,10 +29,16 @@
     "uuid": "^11.1.1",
     "parse5": "^8.1.1",
     "parse5-htmlparser2-tree-adapter": "^8.0.2",
-    "parse5-parser-stream": "^8.1.1"
+    "parse5-parser-stream": "^8.1.1",
+    "domutils": "^4.1.2",
+    "css-select": "5.2.2"
   },
   "engines": {
     "node": "^26.15.1",
     "npm": "^12.2.3"
+  },
+  "patchedDependencies": {
+    "css-select@5.2.2": "patches/css-select@5.2.2.patch",
+    "cheerio-select@2.1.0": "patches/cheerio-select@2.1.0.patch"
   }
 }
